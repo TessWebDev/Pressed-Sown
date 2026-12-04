@@ -1,0 +1,759 @@
+<title>Pressed and Sown</title>
+<meta name="description" content="Pressed and Sown: a native gardening and sustainable craft case study and mobile app prototype by Tess Doyle, MAGWD | MCAD Capstone, Fall 2026.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pressed and Sown">
+<meta property="og:description" content="A native gardening and sustainable craft case study and mobile app prototype by Tess Doyle, MCAD Capstone, Fall 2026.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#73681a">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+/* Layout: one long editorial scroll of full-bleed colour bands (olive, paper, rust, ink), each with a numbered kicker. */
+:root{
+  --olive:#73681a; --olive-dark:#5c5316; --cream:#f1eacf; --paper:#eee6ca;
+  --rust:#bc7044; --ink:#1d1c16; --line:rgba(29,28,22,.24);
+  --f-body:'DM Sans',system-ui,sans-serif;
+  --f-serif:'EB Garamond',Georgia,serif;
+  --f-display:'Barlow Condensed','Arial Narrow',sans-serif;
+  --pad-l:max(5vw,16px,env(safe-area-inset-left,0px));
+  --pad-r:max(5vw,16px,env(safe-area-inset-right,0px));
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-width:320px;background:var(--cream);color:var(--ink);font-family:var(--f-body);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+h1,h2,h3{text-wrap:balance}
+img{max-width:100%}
+section,footer,header{padding-left:var(--pad-l);padding-right:var(--pad-r)}
+
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:19;background:var(--olive)}
+.nav{position:fixed;z-index:20;top:env(safe-area-inset-top,0px);left:0;right:0;height:74px;padding-left:var(--pad-l);padding-right:var(--pad-r);display:flex;align-items:center;justify-content:space-between;color:var(--cream);border-bottom:1px solid transparent;transition:background .3s,color .3s,border-color .3s}
+.nav.scrolled{background:rgba(241,234,207,.95);color:var(--ink);border-color:var(--line);backdrop-filter:blur(12px)}
+.wordmark{display:block;height:54px}
+.wordmark img{display:block;height:100%;width:auto;border-radius:50%}
+.nav-links{display:flex;gap:clamp(20px,3vw,52px)}
+.nav-links a{display:flex;align-items:baseline;gap:8px;font-size:12px;text-transform:uppercase;letter-spacing:.12em}
+.nav-links a:hover{color:var(--rust)}
+.nav-links small{font-family:var(--f-serif);opacity:.6;font-size:13px}
+.menu-button{display:none}
+
+/* hero */
+.hero{position:relative;min-height:760px;padding-top:calc(24px + env(safe-area-inset-top,0px));padding-bottom:30px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;color:var(--cream);background:var(--olive)}
+.hero::after,.rust::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E")}
+.hero-meta,.hero-title,.hero-footer{position:relative;z-index:2}
+.hero-meta{display:flex;justify-content:space-between;gap:20px;padding-top:70px;font-size:11px;line-height:1.3}
+.hero-meta p{margin:0}
+.hero-meta strong{font-weight:600;color:var(--rust)}
+.hero-meta .author{font-family:var(--f-serif);font-size:clamp(20px,2vw,31px);line-height:.95;text-align:right}
+.author span{display:block;margin-top:7px;color:var(--rust);font-size:.83em}
+.hero-title{align-self:center;margin:4vh 0;transform:rotate(-.5deg)}
+.hero-title h1{margin:0}
+.hero-title img{display:block;width:min(760px,78vw);height:auto;border-radius:clamp(10px,2vw,22px);box-shadow:8px 10px 0 rgba(29,28,22,.28)}
+.hero-footer{display:flex;justify-content:center}
+.hero-footer a{color:var(--cream);font-size:11px;text-transform:uppercase;letter-spacing:.13em;text-align:center}
+.hero-footer a span{display:block;margin-top:8px;font-size:20px}
+.hero-sprout{position:absolute;right:-20px;bottom:8%;width:145px;fill:none;stroke:var(--rust);stroke-width:1;opacity:.75;transform:rotate(18deg)}
+
+/* shared */
+.paper{background-color:var(--paper);background-image:radial-gradient(rgba(29,28,22,.06) .55px,transparent .6px);background-size:5px 5px}
+.rust{position:relative;color:var(--cream);background:var(--rust);overflow:hidden}
+.section-kicker{display:flex;gap:14px;align-items:center;color:var(--olive);font-size:10px;text-transform:uppercase;letter-spacing:.16em}
+.section-kicker span{font-family:var(--f-serif);font-size:13px}
+.section-kicker p{margin:0}
+.section-kicker::after{content:'';height:1px;width:80px;background:currentColor;opacity:.6}
+.section-kicker.light{color:var(--cream)}
+.eyebrow{margin:0;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.2em}
+.link{display:inline-block;width:fit-content;padding-bottom:4px;border-bottom:1px solid currentColor;color:var(--olive);font-size:10px;text-transform:uppercase;letter-spacing:.11em}
+.link:hover{color:var(--rust)}
+
+/* intro */
+.intro{padding-top:85px;padding-bottom:120px}
+.intro{position:relative;overflow:hidden;isolation:isolate}
+.intro::before{content:"";position:absolute;right:0;bottom:0;width:min(900px,75%);aspect-ratio:550/309;background:url(images/cattails-bg.png) right bottom/contain no-repeat;opacity:.7;z-index:-1;pointer-events:none}
+.intro-copy{width:min(990px,100%);margin:110px auto 0}
+.intro-copy .eyebrow{color:var(--rust)}
+.intro h2,.question h2,.outcome h2,.application-copy h2{margin:20px 0 0;font-family:var(--f-serif);font-weight:400;letter-spacing:-.035em}
+.intro h2{max-width:800px;color:var(--olive);font-size:clamp(40px,6vw,88px);line-height:.98}
+.intro-details{margin-top:100px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,10vw,150px)}
+.intro-details>*{min-width:0}
+.intro-details>p{margin:0;max-width:480px;font-family:var(--f-serif);font-size:21px;line-height:1.45}
+dl{margin:0}
+dl div{display:grid;grid-template-columns:100px 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+dt{color:var(--rust);font-size:10px;text-transform:uppercase;letter-spacing:.14em;padding-top:2px}
+dd{margin:0;font-size:13px}
+
+/* question */
+.question{min-height:620px;padding-top:80px;padding-bottom:100px}
+.question-grid{margin-top:60px;display:grid;grid-template-columns:25% 1fr;align-items:center;position:relative}
+.question-grid>div{position:relative;z-index:2;min-width:0}
+.question h2{max-width:900px;font-size:clamp(38px,5.4vw,80px);line-height:1.02}
+.question-sprout{width:min(220px,18vw);justify-self:center;fill:none;stroke:var(--olive-dark);stroke-width:1.2;opacity:.8;transform:rotate(-10deg)}
+.issue-number{position:absolute;right:4vw;bottom:-45px;color:var(--olive-dark);font-family:var(--f-display);font-size:220px;font-weight:600;line-height:1;opacity:.25}
+
+/* process */
+.process{padding-top:90px;padding-bottom:40px}
+.process-heading{margin:100px 0 110px 25%;display:grid;grid-template-columns:2fr 1fr;column-gap:9vw}
+.process-heading>*{min-width:0}
+.process-heading .eyebrow{grid-column:1/-1;color:var(--rust)}
+.process-heading h2{margin:18px 0 0;font-family:var(--f-display);font-size:clamp(56px,8.5vw,125px);line-height:.85;font-weight:600;text-transform:uppercase;color:var(--olive)}
+.process-heading>p:last-child{align-self:end;margin:0;font-family:var(--f-serif);font-size:18px;line-height:1.45}
+.process-list{border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr)}
+.process-list article{min-width:0;min-height:440px;padding:20px 24px 24px;border-right:1px solid var(--line)}
+.process-list article:last-child{border-right:0}
+.process-list article>span{font-family:var(--f-serif);color:var(--rust);font-size:13px}
+.seed{height:210px;display:grid;place-items:center}
+.seed img{display:block;width:108px;height:auto}
+.process-list h3{margin:25px 0 10px;color:var(--olive);font-family:var(--f-serif);font-size:36px;font-weight:400}
+.process-list p{margin:0;max-width:240px;font-size:13px;line-height:1.6}
+.process-links{display:grid;gap:9px;margin-top:22px}
+
+/* identity */
+.testing{position:relative;overflow:hidden;isolation:isolate;padding-top:90px;padding-bottom:40px}
+.testing::before{content:"";position:absolute;inset:0;background:url(images/testing-bg.png) center/cover no-repeat;opacity:.3;z-index:-1;pointer-events:none}
+.testing-copy{max-width:990px;margin:40px 0 0 25%}
+.testing-copy .eyebrow{color:var(--rust)}
+.testing h2{margin:20px 0 0;max-width:760px;font-family:var(--f-display);font-weight:600;text-transform:uppercase;font-size:clamp(38px,5vw,72px);line-height:.9;color:var(--olive)}
+.testing-body{margin-top:60px;max-width:520px}
+.testing-body p{margin:0;font-family:var(--f-serif);font-size:21px;line-height:1.45}
+.testing-body{max-width:640px}
+.testing-stats{margin:44px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 36px}
+.testing-stats div{display:block;border-top:1px solid var(--line);padding-top:14px}
+.testing-stats dt,.testing-stats dd{display:block;width:auto;margin-left:0}
+.testing-stats dt{font-family:var(--f-display);font-weight:600;font-size:clamp(44px,5vw,68px);line-height:.9;color:var(--olive)}
+.testing-stats dd{margin:10px 0 0;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.testing-more{margin-top:26px!important}
+.testing-body .testing-lead{color:#c4631f}
+.testing-network{margin:40px 0 0;display:grid;gap:0}
+.testing-network div{display:block;border-top:1px solid var(--line);padding:14px 0}
+.testing-network dt,.testing-network dd{display:block;width:auto;margin-left:0}
+.testing-network dt{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--rust)}
+.testing-network dd{margin-top:6px;font-family:var(--f-serif);font-size:17px;line-height:1.4}
+.testing-links{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px 28px}
+.identity{padding-top:90px;padding-bottom:110px;color:var(--cream);background:var(--olive)}
+.identity-title{margin:100px 0 90px 25%}
+.identity-title .eyebrow{color:var(--cream);opacity:.8}
+.identity-title h2{margin:20px 0 0;font-family:var(--f-serif);font-size:clamp(44px,6.4vw,96px);font-weight:400;line-height:.95;letter-spacing:-.04em}
+.identity-title h2 b{font-weight:400;font-style:normal;color:#e5934f}
+.type-specimen{display:grid;grid-template-columns:1fr 1.4fr;border-top:1px solid rgba(241,234,207,.35)}
+.type-specimen>div{min-width:0;padding:24px;border-bottom:1px solid rgba(241,234,207,.35)}
+.type-specimen>div:first-child{border-right:1px solid rgba(241,234,207,.35);display:grid;place-items:center}
+.type-specimen small{font-size:9px;text-transform:uppercase;letter-spacing:.14em;opacity:.7}
+.specimen-display img{display:block;width:min(100%,340px);height:auto}
+.specimen-row{margin:0;min-height:100px;display:flex;align-items:center;border-bottom:1px solid rgba(241,234,207,.35);font-size:clamp(34px,4vw,60px);line-height:1}
+.specimen-row:last-child{border-bottom:0}
+.palette{grid-column:1/-1;border-right:0!important}
+.palette-row{margin-top:22px;display:flex;flex-wrap:wrap;gap:22px 28px}
+.swatch{display:block;width:clamp(84px,12vw,130px)}
+.swatch i{display:block;aspect-ratio:1;border-radius:50%;border:1px solid rgba(241,234,207,.35)}
+.swatch span{display:block;margin-top:10px;font-size:11px;letter-spacing:.06em;text-align:center}
+.palette small.sec{display:block;margin-top:38px}
+.icon-summary{margin-top:100px;padding-top:70px;border-top:1px solid rgba(241,234,207,.35);display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(32px,6vw,96px);align-items:center}
+.icon-summary>*{min-width:0}
+.icon-summary .eyebrow{color:var(--cream);opacity:.8}
+.icon-summary h3{margin:18px 0 0;font-family:var(--f-serif);font-size:clamp(32px,3.6vw,52px);font-weight:400;line-height:1;letter-spacing:-.03em}
+.icon-summary p:not(.eyebrow){margin:24px 0 0;max-width:380px;font-family:var(--f-serif);font-size:19px;line-height:1.5}
+.icon-points{margin:28px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.icon-points li{display:flex;gap:12px;align-items:baseline;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.icon-points li::before{content:"";width:6px;height:6px;flex:none;border-radius:50%;background:var(--rust);transform:translateY(-1px)}
+.icon-panel{margin:0;border-radius:6px;overflow:hidden;background:#e8d8a2;box-shadow:9px 10px 0 rgba(29,28,22,.18)}
+.icon-panel img{display:block;width:100%;height:auto}
+.palette img{display:block;width:100%;max-width:900px;height:auto;margin-top:40px}
+
+/* application */
+.applications{padding-top:min(2vw,24px);padding-bottom:min(12vw,140px);display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
+.application-card{width:min(1000px,calc(100% - 14px));overflow:hidden;transform:rotate(-1.5deg);box-shadow:14px 16px 0 rgba(29,28,22,.16);margin:0 14px 16px 0}
+.application-card img{display:block;width:100%;height:auto}
+.application-caption{margin:20px 0 0;max-width:640px;text-align:center;font-family:var(--f-serif);font-style:italic;font-size:19px;line-height:1.4;color:var(--olive)}
+.application-copy .eyebrow{color:var(--rust)}
+.application-copy h2{color:var(--olive);font-size:clamp(38px,4.2vw,62px);line-height:1}
+.application-copy>p:not(.eyebrow){max-width:420px;margin:32px 0 0;font-family:var(--f-serif);font-size:19px;line-height:1.5}
+
+/* logos */
+.logo-drafts{padding-top:90px;padding-bottom:50px;border-top:1px solid var(--line)}
+.logo-drafts-heading{margin:90px 0 100px 16%}
+.logo-drafts-heading .eyebrow{color:var(--rust)}
+.logo-drafts-heading h2{max-width:930px;margin:18px 0 0;color:var(--olive);font-family:var(--f-serif);font-size:clamp(42px,6.4vw,96px);font-weight:400;line-height:.95;letter-spacing:-.04em}
+.logo-family-title{margin-bottom:25px;padding-bottom:14px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);color:var(--olive)}
+.logo-family-title h3{margin:0;font-family:var(--f-serif);font-size:31px;font-weight:400}
+.logo-family-title span{font-size:9px;text-transform:uppercase;letter-spacing:.14em}
+.logo-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.logo-tile{min-width:0;margin:0;padding:28px 22px 18px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:18px}
+.logo-tile img{display:block;width:100%;max-width:300px;height:auto;border-radius:8px}
+.logo-row-circles .logo-tile img{width:min(190px,80%);border-radius:50%}
+.logo-family+.logo-family{margin-top:95px}
+.logo-tile figcaption{width:100%;padding-top:14px;border-top:1px solid currentColor;font-size:9px;text-transform:uppercase;letter-spacing:.13em;opacity:.75}
+.s-cream{color:var(--ink);background:var(--cream)}
+.s-olive{color:var(--cream);background:var(--olive)}
+.s-rust{color:var(--ink);background:var(--rust)}
+.s-ink{color:var(--cream);background:var(--ink)}
+
+/* downloads */
+.downloads{padding-top:90px;padding-bottom:50px;border-top:1px solid var(--line)}
+.downloads-heading{margin:95px 0 85px 16%;display:grid;grid-template-columns:1.4fr .6fr;gap:8vw;align-items:end}
+.downloads-heading>*{min-width:0}
+.downloads-heading .eyebrow{color:var(--rust)}
+.downloads-heading h2{max-width:780px;margin:18px 0 0;color:var(--olive);font-family:var(--f-serif);font-size:clamp(42px,6.4vw,96px);font-weight:400;line-height:.95;letter-spacing:-.04em}
+.downloads-heading>p{margin:0;max-width:380px;font-family:var(--f-serif);font-size:19px;line-height:1.5}
+.download-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.download-card{min-width:0;padding:26px;border-right:1px solid var(--line)}
+.download-card:last-child{border-right:0}
+.download-art{position:relative;aspect-ratio:4/5;max-width:100%;padding:22px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;color:var(--cream);background:var(--olive);box-shadow:9px 10px 0 rgba(29,28,22,.12)}
+.download-art::after{content:'';position:absolute;width:62%;aspect-ratio:1;right:-20%;bottom:-12%;border:1px solid currentColor;border-radius:63% 37% 58% 42%;transform:rotate(30deg);opacity:.65}
+.download-art-image{aspect-ratio:auto;padding:0;background:transparent}
+.download-art-image::after{display:none}
+.download-art-image img{display:block;width:100%;height:auto}
+.download-art span{font-family:var(--f-serif);font-size:13px}
+.download-art strong{position:relative;z-index:1;max-width:90%;font-family:var(--f-display);font-size:clamp(44px,5vw,76px);font-weight:600;line-height:.8;text-transform:uppercase;letter-spacing:.02em}
+.download-art i{position:relative;z-index:1;color:var(--rust);font-family:var(--f-serif);font-size:26px;font-style:normal}
+.dc2 .download-art{color:var(--ink);background:var(--rust)}
+.dc2 .download-art i{color:var(--cream)}
+.dc3 .download-art{background:var(--ink)}
+.download-meta{padding-top:24px;display:flex;flex-direction:column;gap:18px}
+.download-meta p{margin:0 0 6px;color:var(--olive);font-family:var(--f-serif);font-size:22px}
+.download-meta>div>span{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.12em;opacity:.65}
+.download-links{display:grid;gap:12px}
+.download-links a{width:fit-content;padding-bottom:6px;border-bottom:1px solid var(--olive);color:var(--olive);font-size:10px;text-transform:uppercase;letter-spacing:.13em}
+.download-links a:hover{color:var(--rust);border-color:var(--rust)}
+.download-links a span{margin-left:12px;font-size:14px}
+
+/* outcome */
+.prototype{padding-top:90px;padding-bottom:110px;background:var(--olive);color:var(--cream)}
+.prototype-grid{margin:80px 0 0 16%;display:grid;grid-template-columns:1.3fr minmax(0,320px);column-gap:8vw;align-items:center}
+.prototype-grid>*{min-width:0}
+.prototype-grid .eyebrow{margin-bottom:18px;color:var(--cream);opacity:.8}
+.prototype-phone{display:block;justify-self:end;width:100%}
+.prototype-phone img{display:block;width:100%;height:auto;transition:transform .3s}
+.prototype-phone:hover img{transform:translateY(-6px)}
+.prototype h2{margin:0;font-family:var(--f-serif);font-size:clamp(42px,6vw,88px);font-weight:400;line-height:.95;letter-spacing:-.04em}
+.prototype-grid p:not(.eyebrow){margin:32px 0 0;font-family:var(--f-serif);font-size:19px;line-height:1.5;max-width:380px}
+.prototype-copy a{display:inline-flex;gap:30px;margin-top:35px;padding-bottom:8px;border-bottom:1px solid currentColor;font-size:10px;text-transform:uppercase;letter-spacing:.15em}
+.prototype-copy a:hover{color:var(--rust)}
+.ideation{padding-top:90px;padding-bottom:110px}
+.ideation-grid{margin:80px 0 0 16%;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:center}
+.ideation-grid>*{min-width:0}
+.ideation-copy .eyebrow{color:var(--rust)}
+.ideation-copy h2{margin:18px 0 0;color:var(--olive);font-family:var(--f-serif);font-size:clamp(40px,5vw,72px);font-weight:400;line-height:.95;letter-spacing:-.04em}
+.ideation-copy>p:not(.eyebrow){margin:28px 0 0;max-width:400px;font-family:var(--f-serif);font-size:19px;line-height:1.5}
+.flip-caption{margin-top:32px!important;min-height:3em;font-family:var(--f-body);font-size:10px!important;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--olive)}
+.flip-controls{margin-top:20px;display:flex;align-items:center;gap:18px;color:var(--olive)}
+.flip-controls button{width:44px;height:44px;border:1px solid var(--olive);border-radius:50%;background:transparent;color:inherit;font-size:18px;cursor:pointer}
+.flip-controls button:hover:not(:disabled){background:var(--olive);color:var(--cream)}
+.flip-controls button:disabled{opacity:.3;cursor:default}
+.flip-count{font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+.flipbook{position:relative;width:min(100%,460px);aspect-ratio:900/1180;margin:0 auto;perspective:2200px;outline-offset:8px}
+.flip-leaf{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.5,.05,.2,1),visibility 0s linear 0s;cursor:pointer}
+.flip-leaf.flipped{transform:rotateY(-180deg);visibility:hidden;transition:transform .9s cubic-bezier(.5,.05,.2,1),visibility 0s linear .9s}
+.flip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:#fefefe;box-shadow:9px 10px 0 rgba(29,28,22,.14);border-radius:2px 6px 6px 2px}
+.flip-face img{display:block;width:100%;height:100%;object-fit:cover}
+.flip-back{transform:rotateY(180deg);background:#f4f3ee;box-shadow:none}
+.flip-leaf::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;z-index:2;background:linear-gradient(90deg,rgba(29,28,22,.25),transparent);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.flip-leaf{transition:none}}
+.features{padding-top:90px;padding-bottom:120px}
+.features-heading{margin:95px 0 80px 16%}
+.features-heading .eyebrow{color:var(--rust)}
+.features-heading h2{max-width:780px;margin:18px 0 0;color:var(--olive);font-family:var(--f-serif);font-size:clamp(42px,6vw,88px);font-weight:400;line-height:.95;letter-spacing:-.04em}
+.features .section-kicker+.feature-list{margin-top:60px}
+.feature-row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:center;padding:56px 0;border-top:1px solid var(--line)}
+.feature-row:last-child{border-bottom:1px solid var(--line)}
+.feature-row:nth-child(even){grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.feature-row:nth-child(even) .feature-art{order:-1}
+.feature-num{margin:0 0 22px;font-family:var(--f-serif);font-size:13px;color:var(--olive);letter-spacing:.16em}
+.feature-copy h3{margin:0;color:var(--olive);font-family:var(--f-serif);font-size:clamp(26px,2.8vw,38px);font-weight:400;line-height:1.05}
+.feature-copy h3+p{margin:12px 0 0;max-width:420px;font-family:var(--f-serif);font-size:19px;line-height:1.5}
+.feature-copy p+h3{margin-top:32px}
+.feature-points{margin:26px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.feature-points li{display:flex;gap:12px;align-items:baseline;color:var(--olive);font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.feature-points-lead{margin-top:20px}
+.feature-points li::before{content:"";width:6px;height:6px;flex:none;border-radius:50%;background:var(--rust);transform:translateY(-1px)}
+.feature-art{margin:0;background:#6b6023;box-shadow:9px 10px 0 rgba(29,28,22,.12);overflow:hidden}
+.feature-art img{display:block;width:100%;height:auto}
+.feature-art-phones{display:flex;justify-content:center;align-items:center;gap:clamp(8px,2vw,28px);padding:0;background:transparent;box-shadow:none;overflow:visible}
+.feature-art-phones img,.feature-art-phones video{display:block;width:calc(50% - 14px);min-width:0;height:auto}
+.feature-art-single video{width:min(340px,70%)}
+.feature-art-phones video{background:transparent;-webkit-mask:url(data:image/png;base64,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) center/100% 100% no-repeat;mask:url(data:image/png;base64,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) center/100% 100% no-repeat}
+.outcome{padding-top:90px;padding-bottom:120px}
+.outcome{position:relative;overflow:hidden;isolation:isolate}
+.outcome::before{content:"";position:absolute;right:38%;top:10px;width:min(800px,65%);aspect-ratio:409/420;background:url(images/cattails-bundle.png) center/contain no-repeat;opacity:.16;z-index:-1;pointer-events:none}
+.outcome-grid{margin:100px 0 0 16%;display:grid;grid-template-columns:1.4fr .6fr;column-gap:8vw}
+.outcome-grid>*{min-width:0}
+.outcome-grid>.eyebrow{grid-column:1/-1}
+.outcome h2{color:var(--olive);font-size:clamp(44px,7vw,104px);line-height:.92}
+.outcome-grid>div{align-self:end}
+.outcome-grid>div p{font-family:var(--f-serif);font-size:19px;line-height:1.5}
+.outcome-grid>div a{display:inline-flex;gap:30px;margin-top:35px;padding-bottom:8px;border-bottom:1px solid currentColor;font-size:10px;text-transform:uppercase;letter-spacing:.15em}
+.reflection{margin-top:130px;padding-top:55px;border-top:1px solid rgba(241,234,207,.4)}
+.reflection-grid{display:grid;grid-template-columns:minmax(0,820px) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:start}
+.reflection-copy{margin-top:50px;max-width:820px}
+.garden-gallery{margin:70px 0 0}
+.garden-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,28px)}
+.garden-row img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:2px}
+.garden-gallery figcaption{margin-top:18px;font-family:var(--f-body);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--cream);opacity:.85}
+.reflection-video{margin:50px 0 0;position:sticky;top:110px}
+.reflection-video figcaption{margin-top:18px;font-family:var(--f-body);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--cream);opacity:.85}
+.reflection-video video{display:block;width:100%;height:auto;border-radius:3px;box-shadow:12px 12px 0 rgba(0,0,0,.14)}
+.reflection-copy p{margin:0 0 30px;font-family:var(--f-serif);font-size:20px;line-height:1.55}
+
+footer{padding-top:60px;padding-bottom:calc(35px + env(safe-area-inset-bottom,0px));color:var(--cream);background:var(--ink)}
+.footer-title{padding-bottom:45px;border-bottom:1px solid rgba(241,234,207,.25)}
+.footer-title img{display:block;width:min(240px,55vw);height:auto}
+footer>div:last-child{padding-top:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;font-size:10px;line-height:1.7;text-transform:uppercase;letter-spacing:.1em}
+footer p{margin:0}
+footer a{color:var(--rust)}
+
+@media (max-width:800px){
+  .nav{height:62px}
+  .menu-button{display:flex;align-items:center;gap:10px;border:0;background:none;color:inherit;font:inherit;font-size:10px;text-transform:uppercase;letter-spacing:.15em;cursor:pointer;padding:10px 0}
+  .menu-button i{width:18px;height:1px;background:currentColor}
+  .nav-links{position:fixed;left:0;right:0;top:calc(62px + env(safe-area-inset-top,0px));padding:30px var(--pad-r) 40px var(--pad-l);flex-direction:column;gap:22px;color:var(--ink);background:var(--cream);border-bottom:1px solid var(--line);transform:translateY(-130%);visibility:hidden;transition:transform .3s,visibility .3s}
+  .nav-links.open{transform:none;visibility:visible}
+  .hero{min-height:660px}
+  .hero-sprout{display:none}
+  .intro,.question,.process,.identity,.downloads,.outcome{padding-top:65px;padding-bottom:80px}
+  .downloads{padding-bottom:30px}
+  .process{padding-bottom:30px}
+  .intro-copy,.process-heading,.identity-title,.outcome-grid,.logo-drafts-heading,.downloads-heading{margin:70px 0 0}
+  .intro-details{margin-top:60px;grid-template-columns:1fr;gap:50px}
+  .testing{padding-top:65px;padding-bottom:30px}
+  .testing-copy{margin:30px 0 0}
+  .testing-body p{font-size:19px}
+  .intro::before{width:100%;opacity:.5}
+  .outcome::before{width:80%;right:-10%;top:40px;opacity:.12}
+  .question-grid{display:block}
+  .question-sprout{position:absolute;width:130px;right:-10px;bottom:-60px;opacity:.5}
+  .issue-number{font-size:150px}
+  .process-heading{display:block;margin-bottom:70px}
+  .process-heading>p:last-child{margin-top:45px;max-width:370px}
+  .process-list{grid-template-columns:1fr 1fr}
+  .process-list article{min-height:390px}
+  .process-list article:nth-child(2){border-right:0}
+  .type-specimen{grid-template-columns:1fr}
+  .type-specimen>div:first-child{border-right:0}
+  .applications{padding-top:20px;padding-bottom:90px;grid-template-columns:1fr;gap:80px}
+  .application-card{width:min(640px,calc(100% - 14px));margin:0 auto 16px}
+  .logo-row{grid-template-columns:1fr 1fr}
+  .downloads-heading{display:block}
+  .features{padding-top:65px;padding-bottom:80px}
+  .ideation{padding-top:65px;padding-bottom:80px}
+  .ideation-grid{margin:70px 0 0;grid-template-columns:1fr;gap:48px}
+  .icon-summary{grid-template-columns:1fr;margin-top:70px;padding-top:50px}
+  .features-heading{margin:70px 0 50px}
+  .feature-row,.feature-row:nth-child(even){grid-template-columns:1fr;gap:32px;padding:44px 0}
+  .feature-row:nth-child(even) .feature-art{order:0}
+  .prototype{padding-top:65px;padding-bottom:80px}
+  .prototype-grid{margin:70px 0 0;display:block}
+  .prototype-phone{width:min(280px,80%);margin:50px auto 0}
+  .downloads-heading>p{margin-top:35px}
+  .download-grid{grid-template-columns:1fr;border-bottom:0}
+  .download-card{padding:24px 0 35px;border-right:0;border-bottom:1px solid var(--line)}
+  .download-art{width:min(480px,100%)}
+  .outcome-grid{display:block}
+  .outcome-grid>div{margin-top:70px;max-width:450px}
+  .reflection{margin-top:100px}
+  .garden-gallery{margin-top:50px}
+  .garden-row{grid-template-columns:1fr}
+  .reflection-grid{grid-template-columns:1fr}
+  .reflection-video{position:static;margin-top:10px}
+}
+@media (max-width:520px){
+  .hero-meta{padding-top:64px}
+  .process-list{grid-template-columns:1fr}
+  .process-list article{min-height:0;padding-bottom:40px;border-right:0;border-bottom:1px solid var(--line)}
+  .logo-row{grid-template-columns:1fr}
+  .intro-details>p,.reflection-copy p{font-size:19px}
+  dl div{grid-template-columns:84px 1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}
+</style>
+
+<main>
+  <nav class="nav" id="nav" aria-label="Primary navigation">
+    <a class="wordmark" href="#top" aria-label="Pressed and Sown home"><img src="images/circle-green.png" alt="Pressed and Sown"></a>
+    <button class="menu-button" id="menuBtn" type="button" aria-expanded="false" aria-controls="site-menu"><span id="menuLabel">Menu</span><i></i></button>
+    <div class="nav-links" id="site-menu">
+      <a href="#context"><small>01</small>Premise</a>
+      <a href="#approach"><small>02</small>Approach</a>
+      <a href="#identity"><small>03</small>Identity</a>
+      <a href="#downloads"><small>04</small>Deliverables</a>
+      <a href="#outcome"><small>05</small>Outcome</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="hero-meta">
+      <p>MAGWD | MCAD <strong>Fall 2026</strong></p>
+      <p class="author">Tess Doyle<span>Capstone</span></p>
+    </div>
+    <div class="hero-title">
+      <h1><img src="images/pressed-and-sown-logo.png" alt="Pressed and Sown"></h1>
+    </div>
+    <div class="hero-footer"><a href="#context">Begin the story<span>↓</span></a></div>
+    <svg class="hero-sprout" viewBox="0 0 120 180" aria-hidden="true"><path d="M61 172c-2-56 0-94 1-134M61 76C48 53 31 48 17 51c5 21 19 32 44 35M62 111c13-23 29-29 45-27-4 22-18 35-45 37M61 49C52 36 50 22 58 8c15 10 18 23 4 41"/></svg>
+  </header>
+
+  <section class="intro paper" id="context">
+    <div class="section-kicker"><span>01</span><p>Context / Overview</p></div>
+    <div class="intro-copy">
+      <p class="eyebrow">The premise</p>
+      <h2>An exploration of how patient, tactile making can cultivate connection in a culture built for speed.</h2>
+      <div class="intro-details">
+        <p>Pressed and Sown begins with a simple belief: what we choose to nurture shapes what comes next. The project uses a mobile application, native gardening, and botanical materials &amp; extracts to frame making as both an act of care and a method of inquiry.</p>
+        <dl>
+          <div><dt>Big Idea</dt><dd>Promote Sustainability, Build Community</dd></div>
+          <div><dt>Format</dt><dd>Mobile App &amp; Field Material Downloads</dd></div>
+          <div><dt>Focus</dt><dd>Low Impact, Native, Creatively Sustainable</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="question rust">
+    <div class="section-kicker light"><span>01</span><p>The central question</p></div>
+    <div class="question-grid">
+      <svg class="question-sprout" viewBox="0 0 120 180" aria-hidden="true"><path d="M61 172c-2-56 0-94 1-134M61 76C48 53 31 48 17 51c5 21 19 32 44 35M62 111c13-23 29-29 45-27-4 22-18 35-45 37M61 49C52 36 50 22 58 8c15 10 18 23 4 41"/></svg>
+      <div>
+        <p class="eyebrow">Challenge</p>
+        <h2>How might a mobile app make the quiet intelligence of handmade processes feel relevant, accessible, and alive?</h2>
+      </div>
+    </div>
+  </section>
+
+  <section class="process paper" id="approach">
+    <div class="section-kicker"><span>02</span><p>Approach / Process</p></div>
+    <div class="process-heading">
+      <p class="eyebrow">Methodology</p>
+      <h2>Observe closely.<br>Make slowly.<br>Share openly.</h2>
+      <p>The process moved in cycles rather than a straight line—collecting, testing, reflecting, and returning with a more informed point of view.</p>
+    </div>
+    <div class="process-list">
+      <article>
+        <span>01</span>
+        <div class="seed"><img src="assets/b9eac.svg" alt=""></div>
+        <h3>Collect</h3>
+        <p>Relevant Research to Sustainable Crafting &amp; Native Gardening.</p>
+        <div class="process-links">
+          <a class="link" href="downloads/pressed-and-sown-project-research.pdf" target="_blank" rel="noreferrer">Loose Research PDF ↓</a>
+          <a class="link" href="downloads/pressed-and-sown-final-bibliography.pdf" target="_blank" rel="noreferrer">Project Bibliography PDF ↓</a>
+        </div>
+      </article>
+      <article>
+        <span>02</span>
+        <div class="seed"><img src="assets/61374.svg" alt=""></div>
+        <h3>Testing</h3>
+        <p>Data Collection and User Research / Feedback.</p>
+        <div class="process-links">
+          <a class="link" href="https://docs.google.com/forms/d/1IfKywVhhVb3ztyOv6eyFhkxHRqa4MLbkQNwBM-MS1EA/viewform" target="_blank" rel="noreferrer">User Research Survey ↗</a>
+          <a class="link" href="https://docs.google.com/forms/d/1Pf8zovN7n9r75qXsGXwB8eZYnEIKym3K0RRjn_CY2Yk/viewform" target="_blank" rel="noreferrer">User Testing Feedback ↗</a>
+        </div>
+      </article>
+      <article>
+        <span>03</span>
+        <div class="seed"><img src="assets/01b4e.svg" alt=""></div>
+        <h3>Drafting</h3>
+        <p>Ideating Pressed &amp; Sown Mobile app. <i>Organization, Use &amp; Flow of App</i> Styles &amp; Logos</p>
+        <div class="process-links">
+          <a class="link" href="https://www.tessprints.com/magwd-capstone-2026" target="_blank" rel="noreferrer">Progress Platform Website ↗</a>
+        </div>
+      </article>
+      <article>
+        <span>04</span>
+        <div class="seed"><img src="assets/56647.svg" alt=""></div>
+        <h3>Deliverables</h3>
+        <p>Pressed &amp; Sown Mobile prototype, download assets.</p>
+        <div class="process-links">
+          <a class="link" href="https://www.figma.com/proto/qWY9JU0CItTjyVZjm0RTzO/Doyle_Tess_Pressed-SownAPP?node-id=2-4&amp;t=Mg7mUmAIh8YxtxNc-1" target="_blank" rel="noreferrer">Figma Mobile App Prototype ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="testing paper" id="testing">
+    <div class="section-kicker"><span>02</span><p>Approach / Feedback</p></div>
+    <div class="testing-copy">
+      <h2>User Testing &amp; Feedback</h2>
+      <div class="testing-body">
+        <p class="testing-lead">I kept returning to one piece of advice: talk to the gardeners and makers nearby.</p>
+        <p class="testing-more">Beginners revealed the barriers to starting, shaping a clearer, more welcoming design. Experienced gardeners contributed regional expertise and an enthusiasm for mentorship that inspired the project&rsquo;s creation. Together, their voices produced a space where beginners and seasoned growers learn side by side, and creativity becomes a way to care for both environment and community.</p>
+        <dl class="testing-network">
+          <div><dt>Arts &amp; education</dt><dd>Houston Center for Contemporary Craft, Contemporary Hand-weavers Guild of Houston, Art League Houston</dd></div>
+          <div><dt>Local businesses</dt><dd>Buchanan&rsquo;s Native Plants, Texas Nativescapes, Wild Thumb app</dd></div>
+          <div><dt>Conservation</dt><dd>Houston Botanical Gardens, Lady Bird Johnson Wildflower Center, Native Plant Society of Texas, Bayou Preservation Association, Texas Cob Co.</dd></div>
+          <div><dt>Experts &amp; artisans</dt><dd>Renata Lucia, Molly Koehn, Blaine Davis, Sarah Williams and the wider Houston arts community</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="identity" id="identity">
+    <div class="section-kicker light"><span>03</span><p>Identity / System</p></div>
+    <div class="identity-title">
+      <p class="eyebrow">A study in contrast</p>
+      <h2>Clean with a Natural World touch.<br><b>Mindful, not nostalgic.</b></h2>
+    </div>
+    <div class="type-specimen">
+      <div class="specimen-display"><img src="images/circle-light.png" alt="Pressed and Sown logo"></div>
+      <div>
+        <small>Display / Hand-Drawn / Clean &amp; Contemporary</small>
+        <p class="specimen-row" style="font-family:'BOLONAT','Barlow Condensed',sans-serif;margin-top:18px">Bolonat Hand</p>
+        <p class="specimen-row" style="font-family:var(--f-serif)">EB Garamond</p>
+        <p class="specimen-row" style="font-family:Helvetica,Arial,sans-serif;letter-spacing:.03em">Helvetica</p>
+      </div>
+      <div class="palette">
+        <small>Core palette | Inspired by Natural Dye Colors.</small>
+        <div class="palette-row">
+          <span class="swatch"><i style="background:#73681A"></i><span>#73681A</span></span>
+          <span class="swatch"><i style="background:#F1EACF"></i><span>#F1EACF</span></span>
+          <span class="swatch"><i style="background:#CB8040"></i><span>#CB8040</span></span>
+          <span class="swatch"><i style="background:#1D1C16"></i><span>#1D1C16</span></span>
+        </div>
+        <small class="sec">Secondary palette</small>
+        <div class="palette-row">
+          <span class="swatch"><i style="background:#EFA995"></i><span>#EFA995</span></span>
+          <span class="swatch"><i style="background:#E8D8A2"></i><span>#E8D8A2</span></span>
+          <span class="swatch"><i style="background:#5E5523"></i><span>#5E5523</span></span>
+        </div>
+        <img src="images/natural-material-palette.png" alt="Natural material color samples">
+      </div>
+    </div>
+    <div class="icon-summary">
+      <div>
+        <p class="eyebrow">Supporting graphic elements</p>
+        <h3>A small set of icons for a handmade app.</h3>
+        <ul class="icon-points"><li><b>Categories:</b> eco craft, nurseries, community, search</li><li><b>Garden care:</b> water, watered, prune, pruned</li><li><b>Navigation:</b> back, forward, home, profile</li></ul>
+      </div>
+      <figure class="icon-panel"><img src="images/app-icons.png" alt="Mobile app icon set: eco craft, nurseries, community, search, plant growth, water, watered, prune, pruned, back and forward arrows, home, profile and sprout" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="logo-drafts paper" aria-labelledby="logo-drafts-title">
+    <div class="section-kicker"><span>03</span><p>Identity / Logos</p></div>
+    <div class="logo-family">
+    <div class="logo-family-title"><h3>Draft logos</h3><span>Explorations · 04</span></div>
+    <div class="logo-row logo-row-circles">
+      <figure class="logo-tile s-cream"><img src="images/draft-text.png" alt="Pressed and Sown text draft logo"><figcaption>Text</figcaption></figure>
+      <figure class="logo-tile s-olive"><img src="images/draft-name-image.png" alt="Pressed and Sown name and image draft logo"><figcaption>Name &amp; Image</figcaption></figure>
+      <figure class="logo-tile s-rust"><img src="images/draft-letter-mark.png" alt="Pressed and Sown letter mark draft logo"><figcaption>Letter Mark</figcaption></figure>
+      <figure class="logo-tile s-ink"><img src="images/draft-image-only.png" alt="Pressed and Sown image only draft logo"><figcaption>Image Only</figcaption></figure>
+    </div></div>
+    <div class="logo-family">
+    <div class="logo-family-title"><h3>Final Circle logos</h3><span>Primary marks · 04</span></div>
+    <div class="logo-row logo-row-circles">
+      <figure class="logo-tile s-cream"><img src="images/circle-bw.png" alt="Pressed and Sown black and white circle logo"><figcaption>Black &amp; White</figcaption></figure>
+      <figure class="logo-tile s-olive"><img src="images/circle-light.png" alt="Pressed and Sown light circle logo"><figcaption>Light</figcaption></figure>
+      <figure class="logo-tile s-rust"><img src="images/circle-green.png" alt="Pressed and Sown olive circle logo"><figcaption>Olive</figcaption></figure>
+      <figure class="logo-tile s-ink"><img src="images/circle-brown.png" alt="Pressed and Sown dark circle logo"><figcaption>Dark</figcaption></figure>
+    </div>
+    </div>
+    <div class="logo-family">
+    <div class="logo-family-title"><h3>Final Rectangle logos</h3><span>Responsive lockups · 04</span></div>
+    <div class="logo-row">
+      <figure class="logo-tile s-cream"><img src="images/rect-primary.png" alt="Pressed and Sown olive rectangle logo"><figcaption>Olive rectangle</figcaption></figure>
+      <figure class="logo-tile s-olive"><img src="images/rect-olive.png" alt="Pressed and Sown rust rectangle logo"><figcaption>Rust rectangle</figcaption></figure>
+      <figure class="logo-tile s-rust"><img src="images/rect-reverse.png" alt="Pressed and Sown primary rectangle logo"><figcaption>Primary rectangle</figcaption></figure>
+      <figure class="logo-tile s-ink"><img src="images/rect-rust.png" alt="Pressed and Sown reverse rectangle logo"><figcaption>Reverse rectangle</figcaption></figure>
+    </div>
+    </div>
+  </section>
+
+  <section class="ideation paper" id="ideation">
+    <div class="section-kicker"><span>04</span><p>App / Ideation</p></div>
+    <div class="ideation-grid">
+      <div class="ideation-copy">
+        <p class="eyebrow">Sketches &amp; flow charts</p>
+        <h2>User Flow App Ideation</h2>
+        <p>Early notebook sketches explored several ways a gardener could move through the app, from choosing a location and ecoregion to planting, watering, pruning and harvesting. Flip through the pages.</p>
+        
+        <div class="flip-controls">
+          <button type="button" id="flipPrev" aria-label="Previous page">&larr;</button>
+          <button type="button" id="flipNext" aria-label="Next page">&rarr;</button>
+          <span class="flip-count" id="flipCount"></span>
+        </div>
+      </div>
+      <div class="flipbook" id="flipbook" tabindex="0" role="group" aria-roledescription="flip book" aria-label="User flow sketches, use arrow keys to turn pages">
+        <div class="flip-leaf" data-caption="Option #1 · State, ecoregion, soil, garden type, plants"><div class="flip-face"><img src="images/ideation-option-1.jpg" alt="Notebook sketch, Option 1: state, ecoregion, soil type, garden type choices, then plants 1 to 3" loading="lazy"></div><div class="flip-face flip-back"></div></div>
+        <div class="flip-leaf" data-caption="Option #2 · TX native garden, parts 1 to 3"><div class="flip-face"><img src="images/ideation-option-2.jpg" alt="Notebook sketch, Option 2: timeline, location, soil, light, size, prepare ground, plants with water, sun, harvest and prune" loading="lazy"></div><div class="flip-face flip-back"></div></div>
+        <div class="flip-leaf" data-caption="Both options · full notebook spread"><div class="flip-face"><img src="images/ideation-spread.jpg" alt="Full notebook spread showing both user flow options side by side" loading="lazy"></div><div class="flip-face flip-back"></div></div>
+        <div class="flip-leaf" data-caption="Option #3 · TX native gardening, ecoregion to wildflowers"><div class="flip-face"><img src="images/ideation-option-3.jpg" alt="Notebook sketch, Option 3: ecoregion map, soil type, water, personal garden location, then wildflowers with pruning, bugs, pollinators, planting timeline" loading="lazy"></div><div class="flip-face flip-back"></div></div>
+        <div class="flip-leaf" data-caption="TX wildflower gardening · steps 1 to 5"><div class="flip-face"><img src="images/ideation-wildflower-steps.jpg" alt="Notebook sketch of five steps: ecoregion and soil, garden goals, garden location, results, save to garden journal" loading="lazy"></div><div class="flip-face flip-back"></div></div>
+        <div class="flip-leaf" data-caption="Options #6 and #7 · Ecoregion map to proposed garden"><div class="flip-face"><img src="images/ideation-option-6-7.jpg" alt="Notebook sketches, Options 6 and 7: Texas ecoregion map, soil patches, light and water, garden goals, option list and a proposed garden" loading="lazy"></div><div class="flip-face flip-back"></div></div>
+        <div class="flip-leaf" data-caption="Option #8 · Phone app screens, 1 to 9"><div class="flip-face"><img src="images/ideation-option-8.jpg" alt="Notebook sketch, Option 8: nine phone app screens from what is a native plant to build and map out your garden" loading="lazy"></div><div class="flip-face flip-back"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prototype" id="prototype">
+    <div class="section-kicker light"><span>04</span><p>Prototype / App</p></div>
+    <div class="prototype-grid">
+      <div class="prototype-copy">
+        <p class="eyebrow">Try the Pressed &amp; Sown app</p>
+        <h2>Walk through the interactive prototype.</h2>
+        <p>Tap through the Pressed &amp; Sown app prototype in Figma to see how the identity, guides, and tools come together on screen.</p>
+        <a href="https://www.figma.com/proto/qWY9JU0CItTjyVZjm0RTzO/Doyle_Tess_Pressed-SownAPP?node-id=24-363&amp;t=QLHChC3RI2MsiUUj-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=2%3A4&amp;starting-point-node-id=52%3A51" target="_blank" rel="noreferrer">Open the prototype <span aria-hidden="true">↗</span></a>
+      </div>
+      <a class="prototype-phone" href="https://www.figma.com/proto/qWY9JU0CItTjyVZjm0RTzO/Doyle_Tess_Pressed-SownAPP?node-id=24-363&amp;t=QLHChC3RI2MsiUUj-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=2%3A4&amp;starting-point-node-id=52%3A51" target="_blank" rel="noreferrer" aria-label="Open the Pressed and Sown app prototype in Figma"><img src="images/app-prototype-screen.png" alt="Pressed and Sown app welcome screen with Create an Account and Log In buttons"></a>
+    </div>
+  </section>
+
+  <section class="features paper" id="features">
+    <div class="section-kicker"><span>04</span><p>App / Key features</p></div>
+    <div class="feature-list">
+      <article class="feature-row">
+        <div class="feature-copy">
+          <p class="feature-num">01</p>
+          <h3>Ecoregion</h3>
+          <p>Allow users to identify what Texas ecoregion they reside in. What plants are appropriate for a user’s ecoregion, etc.</p>
+          <h3>Starting Garden</h3>
+          <p>Helps users start and select the best options for their space.</p>
+        </div>
+        <figure class="feature-art feature-art-phones"><img src="images/app-phone-ecoregion.png" alt="App screen: Gulf Coast Prairies &amp; Marshes ecoregion map with a Plan Your Garden button" loading="lazy"><img src="images/app-phone-select.png" alt="App screen: Select Plants list for Front Garden East with Little Bluestem, Turk’s Cap and Spineless Prickly Pear" loading="lazy"></figure>
+      </article>
+      <article class="feature-row">
+        <div class="feature-copy">
+          <p class="feature-num">02</p>
+          <h3>Curating &amp; Growing Notes</h3>
+          <ul class="feature-points feature-points-lead"><li>Document your evolving garden</li><li>Track progress</li><li>Find growing suggestions</li><li>Reference growing tips</li></ul>
+        </div>
+        <figure class="feature-art feature-art-phones"><video src="videos/app-native-plant.mp4" autoplay muted loop playsinline preload="metadata" aria-label="App screen recording: scrolling the Little Bluestem native plant page"></video><video src="videos/app-garden-journal.mp4" autoplay muted loop playsinline preload="metadata" aria-label="App screen recording: scrolling the Garden Journal for Front Yard, East"></video></figure>
+      </article>
+      <article class="feature-row">
+        <div class="feature-copy">
+          <p class="feature-num">03</p>
+          <h3>Eco Crafting &amp; Learning</h3>
+          <p>Users can document and record special notes about their eco crafts. It allows users to find growing and crafting suggestions with their garden plants.</p>
+        </div>
+        <figure class="feature-art feature-art-phones"><video src="videos/app-sustainable-crafts.mp4" autoplay muted loop playsinline preload="metadata" aria-label="App screen recording: Sustainable Crafts page for Little Bluestem with plant parts for harvest"></video><video src="videos/app-craft-projects.mp4" autoplay muted loop playsinline preload="metadata" aria-label="App screen recording: Craft Projects notes for the Fall Basket project"></video></figure>
+      </article>
+      <article class="feature-row">
+        <div class="feature-copy">
+          <p class="feature-num">04</p>
+          <h3>Community Database</h3>
+          <p>Resources and links to seed banks, local nurseries and organizations. Resources and links sustainable crafts like, botanical printing, dye pigments or fibers.</p>
+                  </div>
+        <figure class="feature-art feature-art-phones feature-art-single"><video src="videos/app-community.mp4" autoplay muted loop playsinline preload="metadata" aria-label="App screen recording: Pressed &amp; Sown Community page with seed packets, nurseries and seed providers"></video></figure>
+      </article>
+    </div>
+  </section>
+
+  <section class="downloads paper" id="downloads">
+    <div class="section-kicker"><span>05</span><p>Field materials / Downloads</p></div>
+    <div class="downloads-heading">
+      <div>
+        <p class="eyebrow">Take something with you</p>
+        <h2>Print, fold, read, and plant an idea.</h2>
+      </div>
+      <p>A small collection of portable pieces from Pressed and Sown—made to be handled, shared, and returned to.</p>
+    </div>
+    <div class="download-grid">
+      <article class="download-card dc1">
+        <div class="download-art download-art-image" aria-hidden="true"><img src="images/bluebonnet-seed-saver.png" alt=""></div>
+        <div class="download-meta">
+          <div><p>Seed packet</p><span>Printable packet · PDF</span></div>
+          <div class="download-links">
+            <a href="downloads/texas-bluebonnet-seed-packet.pdf" target="_blank" rel="noreferrer">Texas Bluebonnet PDF <span aria-hidden="true">↓</span></a>
+            <a href="downloads/indian-blanket-seed-packet.pdf" target="_blank" rel="noreferrer">Indian Blanket PDF <span aria-hidden="true">↓</span></a>
+            <a href="downloads/lemon-beebalm-seed-packet.pdf" target="_blank" rel="noreferrer">Lemon Beebalm PDF <span aria-hidden="true">↓</span></a>
+            <a href="downloads/texas-paintbrush-seed-packet.pdf" target="_blank" rel="noreferrer">Texas Paintbrush PDF <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="download-card dc2">
+        <div class="download-art download-art-image" aria-hidden="true"><img src="images/cattail-paper-guide.png" alt=""></div>
+        <div class="download-meta">
+          <div><p>Paper Making</p><span>Digital zine · 1 PDF</span></div>
+          <div class="download-links"><a href="downloads/cattail-paper-guide.pdf" target="_blank" rel="noreferrer">Cattail Paper Download PDF <span aria-hidden="true">↓</span></a></div>
+        </div>
+      </article>
+      <article class="download-card dc3">
+        <div class="download-art download-art-image" aria-hidden="true"><img src="images/foraging-cattails-guide.png" alt=""></div>
+        <div class="download-meta">
+          <div><p>Foraging Plants</p><span>Digital zine · 1 PDF</span></div>
+          <div class="download-links"><a href="downloads/foraging-cattails-zine.pdf" target="_blank" rel="noreferrer">Cattail Download PDF <span aria-hidden="true">↓</span></a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="applications paper">
+    <div class="application-card"><img src="images/texas-bluebonnet-seed-packet-landscape.png" alt="Pressed and Sown Texas Bluebonnet native wildflower seed packet, showing growing facts, a growing guide, wildlife notes and a season tracker"></div>
+    <p class="application-caption">Seed packets that teach: growing facts, a care guide and a season tracker in one sheet.</p>
+  </section>
+
+  <section class="outcome rust" id="outcome">
+    <div class="section-kicker light"><span>05</span><p>Outcome / Reflection</p></div>
+    <div class="outcome-grid">
+      <p class="eyebrow">What this work makes possible</p>
+      <h2>A place for ideas to take root—and people to feel part of a sustainable creative future.</h2>
+      <div>
+        <p>Pressed &amp; Sown establishes a foundation for continued research, prototyping, and conversation. Success is measured not only by what is gardened &amp; crafted, but by what the process invites others to notice, question, and begin.</p>
+        <a href="#top">Return to top <span>↑</span></a>
+      </div>
+    </div>
+    <div class="reflection">
+      <div class="section-kicker light"><span>06</span><p>Reflection</p></div>
+      <div class="reflection-grid">
+      <div class="reflection-copy">
+        <p>Pressed &amp; Sown began as a call to action. How can one contribute to larger environmental and social change through sustainable crafting and native gardening? How do you engage a community and cultivate ideas and creativity with real excitement? And what kickstarts that momentum and motivates others to join?</p>
+        <p>To answer those questions, the project turned outward, to the people already doing this work. Local and regional creators and gardeners became collaborators in the design process, not just an audience for it. Through conversations, feedback sessions, and shared experience, they offered practical insight into how people craft, garden, and learn from one another. Their input shaped key decisions and kept the final mobile app prototype grounded in the real habits, needs, and values of the community it was built to serve.</p>
+        <p>Two perspectives proved especially important. Beginners described the barriers that make starting feel intimidating: not knowing which native plants suit their space, where to find approachable guidance, or how to turn a handful of seeds and pressed petals into something meaningful. Their questions pushed the prototype toward clarity, simplicity, and a welcoming tone. Experienced gardeners brought deep knowledge of regional plants, seasonal rhythms, and sustainable practices, along with an infectious enthusiasm for passing that knowledge on. Their energy confirmed that the appetite for connection and mentorship was already there, and that the app could help bring it to life.</p>
+        <p>Together, these voices drove the desire to make Pressed &amp; Sown real. The final prototype reflects that collaboration: a space where beginners and seasoned growers can learn side by side, where sustainable crafting and native gardening support one another, and where creativity becomes a way to care for both the environment and the community.</p>
+      </div>
+      </div>
+      <figure class="garden-gallery">
+        <div class="garden-row">
+          <img src="images/garden-1.jpg" alt="Mexican hat and firewheel blooming in the micro garden" loading="lazy">
+          <img src="images/garden-2.jpg" alt="Texas bluebonnets in a raised metal bed" loading="lazy">
+          <img src="images/garden-3.jpg" alt="Raised bed, pots and Mexican sunflower along the fence" loading="lazy">
+        </div>
+        <figcaption>Images from my micro native plant garden, Houston, TX</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-title"><img src="images/circle-green.png" alt="Pressed and Sown"></div>
+    <div>
+      <p>Tess Doyle<br>Capstone, Fall 2026</p>
+      <p>MAGWD | Minneapolis College of Art &amp; Design</p>
+      <a href="#top">Top ↑</a>
+    </div>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav'),btn=document.getElementById('menuBtn'),menu=document.getElementById('site-menu'),label=document.getElementById('menuLabel');
+  function onScroll(){nav.classList.toggle('scrolled',window.scrollY>24)}
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+  function setMenu(open){menu.classList.toggle('open',open);btn.setAttribute('aria-expanded',open);label.textContent=open?'Close':'Menu'}
+  btn.addEventListener('click',function(){setMenu(!menu.classList.contains('open'))});
+  menu.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
+})();
+</script>
+<script>
+(function(){
+  var book=document.getElementById('flipbook'); if(!book) return;
+  var leaves=[].slice.call(book.querySelectorAll('.flip-leaf')), n=leaves.length, cur=0;
+  var cap=document.getElementById('flipCaption'), cnt=document.getElementById('flipCount'), prev=document.getElementById('flipPrev'), next=document.getElementById('flipNext');
+  function render(){
+    leaves.forEach(function(l,i){
+      l.classList.toggle('flipped',i<cur);
+      l.style.zIndex=i<cur?i+1:n-i+n;
+    });
+    var shown=Math.min(cur,n-1);
+    if(cap) cap.textContent=leaves[shown].getAttribute('data-caption');
+    cnt.textContent=(shown+1)+' / '+n;
+    prev.disabled=cur===0; next.disabled=cur>=n-1;
+  }
+  function go(d){ cur=Math.max(0,Math.min(n-1,cur+d)); render(); }
+  prev.addEventListener('click',function(){go(-1)});
+  next.addEventListener('click',function(){go(1)});
+  leaves.forEach(function(l,i){ l.addEventListener('click',function(){ go(i<cur?-1:1); }); });
+  book.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){e.preventDefault();go(1)} else if(e.key==='ArrowLeft'){e.preventDefault();go(-1)} });
+  render();
+})();
+</script>
